@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student account, academic course profile, study preferences, and daily progress counters.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "academicYear": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Primaria", "Secundaria", "Bachillerato", "Universidad"]
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "subjects": {
+          "type": "array",
+          "description": "List of student subjects (max 30)."
+        },
+        "dailyGoal": {
+          "type": "integer"
+        },
+        "tutorStyle": {
+          "type": "string",
+          "enum": ["paso_a_paso", "facil", "directo"]
+        },
+        "tasksSolved": {
+          "type": "integer"
+        },
+        "exercisesCompleted": {
+          "type": "integer"
+        },
+        "correctAnswers": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "progressDateKey": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "activeDates": {
+          "type": "array",
+          "description": "Recent active YYYY-MM-DD strings (max 14)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "A multi-turn conversation thread belonging to a specific student user, synced across devices for Chats antiguos.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "startedAt": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "messages": {
+          "type": "array",
+          "description": "Compact conversation messages (max 80)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "dateKey", "startedAt", "messages", "createdAt", "updatedAt"]
+    },
+    "StudyItem": {
+      "title": "StudyItem",
+      "description": "Saved homework solution, exercise set, study plan, or AI summary belonging to a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["homework", "exercise", "plan", "summary"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "clientCreatedAt": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "kind", "title", "clientCreatedAt", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile, course config, and daily progress document for each signed-in student."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Saved AI tutor chat threads for each student, grouped daily in Chats antiguos."
+    },
+    "/users/{userId}/studyItems/{itemId}": {
+      "schema": { "$ref": "#/entities/StudyItem" },
+      "description": "Saved homework, exercises, study plans, and summaries for each student."
+    }
+  }
+}

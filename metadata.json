@@ -1,0 +1,6 @@
+{
+  "name": "Tutoria",
+  "description": "Aplicación móvil con IA que te ayuda a hacer la tarea paso a paso y a practicar con ejercicios interactivos.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
